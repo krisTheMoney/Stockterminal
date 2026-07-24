@@ -1,0 +1,10 @@
+{
+  "cash": 2500.0,
+  "holdings": [
+    {"ticker": "AAPL", "shares": 10, "cost_basis": 185.5},
+    {"ticker": "MSFT", "shares": 6, "cost_basis": 402.0},
+    {"ticker": "NVDA", "shares": 8, "cost_basis": 118.25},
+    {"ticker": "JPM", "shares": 12, "cost_basis": 198.4},
+    {"ticker": "JNJ", "shares": 15, "cost_basis": 152.1}
+  ]
+}
