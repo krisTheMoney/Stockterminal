@@ -3,10 +3,35 @@
 A terminal for analyzing US stocks and shaping your portfolio: live market
 dashboard, stock screener, portfolio tracker, and a transparent rule-based
 engine that tells you what to **BUY / HOLD / TRIM / SELL** — plus an automated
-weekly report every Sunday.
+weekly report every Sunday. Comes as both a command-line terminal and a web
+dashboard.
 
 Market data comes from Yahoo Finance via [yfinance](https://github.com/ranaroussi/yfinance)
 — free, no API key needed.
+
+## Web dashboard
+
+The same engine with a point-and-tap interface (works great on a tablet):
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+Pages: **Market** (indices, sectors, movers), **Screener** (presets + custom
+filters), **Portfolio** (value, P/L, allocation, buy/sell forms),
+**Analyze** (BUY/HOLD/TRIM/SELL cards with reasons), **Weekly report**.
+
+### Free hosting on Streamlit Community Cloud
+
+1. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+2. **Create app** → pick this repo, branch `main`, entrypoint `streamlit_app.py`.
+3. Deploy. You get a private-able URL; on an iPad, open it in Safari →
+   Share → **Add to Home Screen** for an app-like icon.
+
+Portfolio edits made in the hosted app last until the app restarts — use the
+**Download portfolio.json** button and commit the file to make them permanent
+(the Sunday report reads the committed file).
 
 ## Setup
 
