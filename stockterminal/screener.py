@@ -141,6 +141,8 @@ def apply_fundamental_filters(df: pd.DataFrame, c: ScreenCriteria) -> pd.DataFra
 
 def run(criteria: ScreenCriteria) -> pd.DataFrame:
     """Execute a screen. Returns the result frame (may be empty on network failure)."""
+    if not data.network_available():
+        return pd.DataFrame()
     sectors = universe.load()
     tickers = universe.tickers(criteria.sector) if criteria.sector else list(sectors)
     closes = data.get_history(tickers, period="1y")

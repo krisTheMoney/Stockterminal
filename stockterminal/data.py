@@ -49,6 +49,17 @@ def _cache_put(kind: str, key: str, value) -> None:
         pass
 
 
+_network_ok: bool | None = None
+
+
+def network_available() -> bool:
+    """One cheap probe per process — lets expensive bulk fetches fail fast offline."""
+    global _network_ok
+    if _network_ok is None:
+        _network_ok = bool(get_quote("^GSPC"))
+    return _network_ok
+
+
 def get_quote(ticker: str) -> dict:
     """Return {price, prev_close, day_change_pct, ...} or {} on failure."""
     cached = _cache_get("quote", ticker, QUOTE_TTL_SECONDS)
